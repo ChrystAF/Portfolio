@@ -1,5 +1,5 @@
 /* Chryst Afangbedji resume site
-   Progressive enhancement: theme toggle, one-view-at-a-time pages, home-view decrypt,
+   Progressive enhancement: theme toggle, one-view-at-a-time pages,
    simulated SOC feed, ATT&CK map, certificate lightbox.
    The page renders and reads fully (as one long scroll) with JavaScript disabled. */
 (function () {
@@ -101,44 +101,6 @@
     });
   }
 
-  // Every line of text on the home view "decrypts" from noise each time the view is shown.
-  // The live feed is left alone so the replay keeps its own state.
-  var decryptHome = function () {};
-  var home = document.getElementById("home");
-  if (home && !reduce && document.createTreeWalker) {
-    var glyphs = "0123456789ABCDEF#$%&*<>/";
-    var walker = document.createTreeWalker(home, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) {
-        var skip = !/\S/.test(n.nodeValue) || n.parentNode.closest("svg, #feed");
-        return skip ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    var parts = [];
-    for (var tn = walker.nextNode(); tn; tn = walker.nextNode()) parts.push({ node: tn, text: tn.nodeValue });
-    var run = 0;
-    decryptHome = function () {
-      var id = ++run, t0 = Date.now();
-      var step = function () {
-        if (id !== run) return;
-        var ts = Date.now();
-        var done = true;
-        parts.forEach(function (p, k) {
-          var prog = Math.min(Math.max((ts - t0 - Math.min(k * 8, 80)) / 300, 0), 1);
-          if (prog < 1) done = false;
-          var keep = Math.floor(prog * p.text.length);
-          var out = p.text.slice(0, keep);
-          for (var i = keep; i < p.text.length; i++) {
-            var ch = p.text.charAt(i);
-            out += /\s/.test(ch) ? ch : glyphs.charAt(Math.floor(Math.random() * glyphs.length));
-          }
-          p.node.nodeValue = out;
-        });
-        if (!done) setTimeout(step, 30);
-      };
-      step();
-    };
-  }
-
   // One page on screen at a time: the URL hash (#about, #certs, ...) picks which view shows
   var views = Array.prototype.slice.call(document.querySelectorAll(".view"));
   var navLinks = document.querySelectorAll(".nav a[href^='#']");
@@ -181,7 +143,6 @@
       if (inner) inner.scrollIntoView({ block: "start" });
       else window.scrollTo(0, 0);
       if (moveFocus) target.focus({ preventScroll: true });
-      if (target === home) decryptHome();
     };
     window.addEventListener("hashchange", function () { show(true); });
     show(false);
@@ -239,8 +200,6 @@
       if (moved) { ev.preventDefault(); relock(); }
       else if ((ev.deltaY > 0 && atBottom) || (ev.deltaY < 0 && atTop)) { ev.preventDefault(); rubber(ev.deltaY); }
     }, { passive: false });
-  } else {
-    decryptHome();
   }
 
   // Simulated SOC feed replaying the home-lab detections (documentation-range IPs only)
