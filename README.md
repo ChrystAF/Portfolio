@@ -23,7 +23,7 @@ I'm a cybersecurity student at Slippery Rock University (NSA CAE program) with h
 - **Security-hardened:** strict Content Security Policy, no inline scripts, `noopener noreferrer` on outbound links, HTTPS-only. See [SECURITY.md](SECURITY.md).
 - **Light & dark themes:** follows the visitor's system theme with a manual toggle (saved to `localStorage`).
 - **Responsive:** works from a 400px phone to a wide desktop, with no horizontal scroll.
-- **Accessible:** keyboard focus states, active-section nav, reduced-motion support, real contrast in both themes.
+- **Accessible:** keyboard focus states, active-section nav, reduced-motion support, strong contrast in both themes.
 
 ## Tech
 

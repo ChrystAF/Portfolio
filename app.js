@@ -51,14 +51,14 @@
   }
 
   // Every line of text on the home view "decrypts" from noise each time the view is shown.
-  // The live feed and its counters are left alone so the replay keeps its own state.
+  // The live feed is left alone so the replay keeps its own state.
   var decryptHome = function () {};
   var home = document.getElementById("home");
   if (home && !reduce && document.createTreeWalker) {
     var glyphs = "0123456789ABCDEF#$%&*<>/";
     var walker = document.createTreeWalker(home, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
-        var skip = !/\S/.test(n.nodeValue) || n.parentNode.closest("svg, #feed, .console-stats");
+        var skip = !/\S/.test(n.nodeValue) || n.parentNode.closest("svg, #feed");
         return skip ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
       }
     });
@@ -111,8 +111,8 @@
       var pager = document.createElement("nav");
       pager.className = "pager";
       pager.setAttribute("aria-label", "Page");
-      if (i > 0) pager.appendChild(pageLink(views[i - 1], "prev", "← previous"));
-      if (i < views.length - 1) pager.appendChild(pageLink(views[i + 1], "next", "next →"));
+      if (i > 0) pager.appendChild(pageLink(views[i - 1], "prev", "Previous"));
+      if (i < views.length - 1) pager.appendChild(pageLink(views[i + 1], "next", "Next"));
       (v.querySelector(".wrap") || v).appendChild(pager);
     });
 
@@ -149,9 +149,9 @@
     var relock = function () {
       wheelLock = true;
       clearTimeout(wheelTimer);
-      // Release once the wheel has been quiet for a short beat. Trackpad inertia
+      // Release once the wheel has stopped for a short beat. Trackpad inertia
       // streams events ~16ms apart, so it keeps the lock held (no double jump),
-      // while real mouse-wheel ticks are spaced wider than this, so each tick
+      // while actual mouse-wheel ticks are spaced wider than this, so each tick
       // flows straight through and the scroll stays responsive.
       wheelTimer = setTimeout(function () { wheelLock = false; }, 110);
     };
@@ -175,22 +175,19 @@
   var feed = document.getElementById("feed");
   if (feed && !reduce) {
     var EVENTS = [
-      ["m", "snort", "ET SCAN Nmap SYN scan from 203.0.113.66", "→ splunk"],
+      ["m", "snort", "ET SCAN Nmap SYN scan from 203.0.113.66", "sent to splunk"],
       ["m", "pfsense", "blocked inbound 445/tcp on WAN", "dropped"],
       ["h", "splunk", "IDS + firewall hits share src 203.0.113.66", "escalated"],
       ["h", "sentinel", "4625 failed logon ×312 from 198.51.100.23", "IOC extracted"],
       ["l", "sentinel", "watchlist geo-enrich: 14 countries", "workbook updated"],
-      ["m", "mimecast", "credential-harvest link in inbound mail", "held · user notified"],
-      ["l", "ad", "user provisioned → OU=Employees", "ok"],
-      ["m", "snort", "SMB null-session attempt on 10.0.20.15", "→ splunk"],
+      ["m", "mimecast", "credential-harvest link in inbound mail", "held, user notified"],
+      ["l", "ad", "user provisioned in OU=Employees", "ok"],
+      ["m", "snort", "SMB null-session attempt on 10.0.20.15", "sent to splunk"],
       ["h", "sentinel", "brute force: 41 IPs over threshold", "escalated"],
       ["l", "entra", "access request resolved in ServiceNow", "closed"]
     ];
     // One full cycle is 40% medium, 30% low, 30% high
     var SEV = { h: "HIGH", m: "MED", l: "LOW" };
-    var stEv = document.getElementById("st-ev");
-    var stHi = document.getElementById("st-hi");
-    var stEsc = document.getElementById("st-esc");
     var n = 0;
 
     var el = function (tag, cls, text) {
@@ -200,7 +197,6 @@
       return e;
     };
     var pad = function (v) { return (v < 10 ? "0" : "") + v; };
-    var bump = function (node) { if (node) node.textContent = String(+node.textContent + 1); };
 
     setInterval(function () {
       if (document.hidden) return;
@@ -216,9 +212,6 @@
       li.appendChild(msg);
       feed.appendChild(li);
       while (feed.children.length > 7) feed.removeChild(feed.firstElementChild);
-      bump(stEv);
-      if (ev[0] === "h") bump(stHi);
-      if (ev[3] === "escalated") bump(stEsc);
     }, 2400);
   }
 
@@ -241,15 +234,6 @@
     });
     select(techs[0]);
   }
-
-  // Cursor glow on lab cards
-  Array.prototype.forEach.call(document.querySelectorAll(".proj"), function (card) {
-    card.addEventListener("mousemove", function (ev) {
-      var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", (ev.clientX - r.left) + "px");
-      card.style.setProperty("--my", (ev.clientY - r.top) + "px");
-    });
-  });
 
   // Certificate images open full size in a lightbox (without JS the link opens the image)
   var lb = document.getElementById("lightbox");
