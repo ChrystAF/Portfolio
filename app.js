@@ -19,7 +19,7 @@
   function current() {
     var attr = root.getAttribute("data-theme");
     if (attr) return attr;
-    return (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+    return "dark";
   }
 
   // Brief pulse that confirms an action landed
@@ -52,10 +52,6 @@
       syncThemeIcon();
       confirmPulse(btn);
     });
-    if (window.matchMedia) {
-      var mq = window.matchMedia("(prefers-color-scheme: light)");
-      if (mq.addEventListener) mq.addEventListener("change", syncThemeIcon);
-    }
   }
 
   // Copy email: icon crossfades to a check and the chip pulses to confirm
@@ -173,14 +169,17 @@
 
     var show = function (moveFocus) {
       var id = decodeURIComponent(location.hash.slice(1));
-      var target = views.filter(function (v) { return v.id === id; })[0] || views[0];
+      var el = id ? document.getElementById(id) : null;
+      var target = (el && el.closest && el.closest(".view")) || views[0];
+      var inner = el && el !== target ? el : null;
       views.forEach(function (v) { v.classList.toggle("active", v === target); });
       root.setAttribute("data-view", target.id);
       Array.prototype.forEach.call(navLinks, function (a) {
         if (a.getAttribute("href") === "#" + target.id) a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");
       });
-      window.scrollTo(0, 0);
+      if (inner) inner.scrollIntoView({ block: "start" });
+      else window.scrollTo(0, 0);
       if (moveFocus) target.focus({ preventScroll: true });
       if (target === home) decryptHome();
     };
