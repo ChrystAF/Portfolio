@@ -1,16 +1,10 @@
-  /* Light by default: warm paper, ink text, deep teal accent, muted blue second accent.
-     Dark is opt-in from the theme button: soft charcoal with a gentle teal. */
+  /* Light only: soft warm linen (no blue tint), ink text, deep teal accent, muted blue second accent. */
   :root{
-    --bg:#f7f5f0; --surface:#ffffff; --surface-2:#f1eee7; --line:#e3ded4;
+    --bg:#f4f1ea; --surface:#fbfaf6; --surface-2:#ede9e0; --line:#e2ddd2;
     --fg:#111418; --muted:#1f242b; --faint:#3d434b;
     --accent:#1f6f5c; --accent-2:#2f5d8a; --green:#2e7d4f; --red:#b4483c; --warn:#946200; --on-accent:#ffffff;
     --head:64px;
-    color-scheme:light;
-  }
-  :root[data-theme="dark"]{
-    --bg:#14171c; --surface:#1b1f26; --surface-2:#171a20; --line:#2b3039;
-    --fg:#e8e6e1; --muted:#a6abb3; --faint:#7d848e;
-    --accent:#6cc2aa; --accent-2:#94b4dc; --green:#74c497; --red:#e3806f; --warn:#d9bf8c; --on-accent:#0e1a16; color-scheme:dark;
+    color-scheme:light only;
   }
 
   *{box-sizing:border-box}
@@ -173,7 +167,7 @@
   .logo{width:15px;height:15px;flex:none;color:var(--fg)}
   .logo.b-wireshark{color:#1679A7} .logo.b-kalilinux{color:#557C94} .logo.b-ubuntu{color:#E95420}
   .logo.b-python{color:#3776AB} .logo.b-gnubash{color:#4EAA25} .logo.b-metasploit{color:#2596CD}
-  .logo.b-hackthebox{color:#4c7a00} :root[data-theme="dark"] .logo.b-hackthebox{color:#9FEF00}
+  .logo.b-hackthebox{color:#4c7a00}
 
   /* ---- hero extras: clickable cert names, what I'm working on ---- */
   .glance a.cert-link{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
@@ -259,7 +253,7 @@
   @media print{
     [data-enter],.split .w > span{animation:none}
     .site-header{position:static}
-    .totop,.menubtn,#themebtn{display:none}
+    .totop,.menubtn{display:none}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}

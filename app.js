@@ -1,25 +1,15 @@
 /* Chryst Afangbedji resume site
-   Progressive enhancement: theme toggle, header menu, active section, back-to-top,
+   Progressive enhancement: header menu, active section, back-to-top,
    pinned lab stack, ATT&CK map, certificate lightbox. The page reads fully with JavaScript disabled. */
 (function () {
   "use strict";
   var root = document.documentElement;
-  var btn = document.getElementById("themebtn");
-  var KEY = "caf-theme";
   var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   root.classList.add("js");
 
-  try {
-    var saved = localStorage.getItem(KEY);
-    if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
-  } catch (e) {}
-
-  function current() {
-    var attr = root.getAttribute("data-theme");
-    if (attr) return attr;
-    return "light";
-  }
+  // Light only: drop any theme a returning visitor saved back when dark mode existed
+  try { localStorage.removeItem("caf-theme"); } catch (e) {}
 
   // Brief pulse that confirms an action landed
   var confirmPulse = function (node) {
@@ -31,27 +21,6 @@
   document.addEventListener("animationend", function (ev) {
     if (ev.animationName === "confirm") ev.target.classList.remove("confirm");
   });
-
-  // Theme button shows the active theme's icon; the two icons crossfade with a blur
-  var syncThemeIcon = function () {
-    var dark = current() === "dark";
-    var moon = btn && btn.querySelector(".i-moon");
-    var sun = btn && btn.querySelector(".i-sun");
-    if (moon) moon.classList.toggle("off", !dark);
-    if (sun) sun.classList.toggle("off", dark);
-    var lbl = document.getElementById("themelabel");
-    if (lbl) lbl.textContent = dark ? "dark" : "light";
-  };
-  if (btn) {
-    syncThemeIcon();
-    btn.addEventListener("click", function () {
-      var next = current() === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem(KEY, next); } catch (e) {}
-      syncThemeIcon();
-      confirmPulse(btn);
-    });
-  }
 
   // Copy email: icon crossfades to a check and the chip pulses to confirm
   var copyBtn = document.getElementById("copyemail");
