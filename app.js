@@ -176,40 +176,6 @@
     paint();
   }
 
-  // ATT&CK map: show the story behind a technique
-  var info = document.getElementById("techinfo");
-  var techs = document.querySelectorAll(".tech");
-  if (info && techs.length) {
-    var select = function (b) {
-      Array.prototype.forEach.call(techs, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      var name = b.lastChild.textContent;
-      info.textContent = "";
-      var tid = document.createElement("span"); tid.className = "tid"; tid.textContent = b.getAttribute("data-id");
-      var bold = document.createElement("b"); bold.textContent = name;
-      var p = document.createElement("p"); p.textContent = b.getAttribute("data-note");
-      info.appendChild(tid); info.appendChild(bold); info.appendChild(p);
-      if (!reduce) {
-        info.classList.remove("reveal-x");
-        void info.offsetWidth;
-        info.classList.add("reveal-x");
-      }
-    };
-    var matrix = document.querySelector(".matrix");
-    if (matrix) {
-      var stage = function (on) { matrix.classList.toggle("staged", on); };
-      matrix.addEventListener("mouseenter", function () { stage(true); });
-      matrix.addEventListener("mouseleave", function () { stage(false); });
-      matrix.addEventListener("focusin", function () { stage(true); });
-      matrix.addEventListener("focusout", function (ev) { if (!matrix.contains(ev.relatedTarget)) stage(false); });
-    }
-    Array.prototype.forEach.call(techs, function (b) {
-      b.addEventListener("click", function () { select(b); confirmPulse(b); });
-      b.addEventListener("mouseenter", function () { if (b.getAttribute("aria-pressed") !== "true") select(b); });
-    });
-    select(techs[0]);
-    info.classList.remove("reveal-x");
-  }
-
   // Certificate images open full size in a lightbox (without JS the link opens the image)
   var lb = document.getElementById("lightbox");
   if (lb && typeof lb.showModal === "function") {

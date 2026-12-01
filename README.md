@@ -18,7 +18,7 @@ I'm a cybersecurity student at Slippery Rock University (NSA CAE program) with h
 - **One continuous scroll:** home, experience, labs & certs, skills and contact. The **Experience**, **Featured labs** and **Toolset** sections pin while you scroll and show one item at a time (labs with three headline results, tool groups with their logos). The **contact** block slides out from behind the section above as you reach it, with a dark veil lifting, and reverses when you scroll back up (a plain list on phones and with reduced motion).
 - **Tool logos:** Splunk, Wireshark, pfSense, Kali and the rest show their logos (from [Simple Icons](https://simpleicons.org), CC0) so a quick scan picks them up.
 - **Certificates on the page:** the eJPT and Security+ certificates open full size in a lightbox.
-- **MITRE ATT&CK coverage map:** the techniques I've executed or detected, each tied to the lab or job where it happened.
+- **MITRE ATT&CK techniques:** one accordion row per technique I've executed or detected; opening a row shows the story and a track of where it happened (lab or job). Built on `<details name>`, so it works without JavaScript.
 - **Small touches:** the hero enters once on load, cards lift and buttons press on hover, a numbers band under the hero, a back-to-top button. All motion rests under reduced motion; nothing fades in on scroll.
 - **Zero dependencies:** plain semantic HTML and CSS plus one small vanilla-JS file, so it loads instantly.
 - **Security-hardened:** strict Content Security Policy, no inline scripts, `noopener noreferrer` on outbound links, HTTPS-only. See [SECURITY.md](SECURITY.md).
