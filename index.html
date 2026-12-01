@@ -118,15 +118,26 @@
   .glance dd{margin:0;color:var(--fg);font-weight:500}
 
   /* ---- buttons / chips ---- */
+  /* Buttons rest with a small dot on the right; on hover or keyboard focus the dot grows
+     into a full fill and the label flips colour, so it's clear which button you're on. */
   .btn{
+    --fill:var(--accent); --fill-ink:var(--on-accent); --dot:var(--accent);
+    position:relative;isolation:isolate;overflow:hidden;
     display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500;
-    border-radius:9px;padding:12px 18px;border:1px solid var(--line);background:var(--surface);color:var(--fg);
-    transition:border-color .18s ease;
+    border-radius:9px;padding:12px 36px 12px 18px;border:1px solid var(--line);background:var(--surface);color:var(--fg);
+    transition:border-color .3s ease,color .3s ease;
   }
-  .btn svg{width:16px;height:16px;color:var(--accent)}
-  .btn:hover{border-color:var(--accent);text-decoration:none}
-  .btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+  .btn::after{
+    content:"";position:absolute;z-index:-1;right:16px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;
+    background:var(--dot);transition:transform .5s cubic-bezier(.65,0,.35,1),background-color .2s ease;
+  }
+  .btn svg{width:16px;height:16px;color:var(--accent);transition:color .3s ease}
+  .btn:hover,.btn:focus-visible{border-color:var(--fill);color:var(--fill-ink);text-decoration:none}
+  .btn:hover::after,.btn:focus-visible::after{background:var(--fill);transform:scale(80)}
+  .btn:hover svg,.btn:focus-visible svg{color:var(--fill-ink)}
+  .btn.primary{--fill:var(--fg); --fill-ink:var(--bg); --dot:var(--on-accent);background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
   .btn.primary svg{color:var(--on-accent)}
+  .btn.primary:hover,.btn.primary:focus-visible{border-color:var(--fill)}
   .btn:active,.chip:active,.iconbtn:active,.tech:active,.lb-close:active,.totop:active{transform:scale(.97)}
   .confirm{animation:confirm .32s cubic-bezier(.2,.8,.2,1)}
   @keyframes confirm{
@@ -330,8 +341,6 @@
   }
 
   /* ---- hover layer ---- */
-  .btn{transition:border-color .18s ease,transform .18s ease,background-color .18s ease}
-  .btn:hover{transform:translateY(-1px)}
   .proj:hover{transform:translateY(-2px)}
   .cert-img img{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
   a.cert-img:hover img{transform:scale(1.03)}
