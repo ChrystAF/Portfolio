@@ -308,6 +308,11 @@
   .lb-close:hover{border-color:var(--accent)}
   .lightbox img{display:block;width:100%;height:auto;border-radius:8px}
 
+  @media print{
+    .reveal{opacity:1;transform:none}
+    .site-header{position:static}
+    .totop,.menubtn,#themebtn{display:none}
+  }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
