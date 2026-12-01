@@ -123,6 +123,8 @@
     });
 
     // Arrow keys step through a pinned stack instantly: down/right = next, up/left = previous.
+    // Each slide holds for STEP_MS so a held or fast-tapped key can't flick from 1 to 4 at once.
+    var STEP_MS = 700, lastStep = 0;
     // Past the first or last item the key falls through to normal scrolling, so you can leave the section.
     document.addEventListener("keydown", function (ev) {
       var dir = ev.key === "ArrowDown" || ev.key === "ArrowRight" ? 1 : ev.key === "ArrowUp" || ev.key === "ArrowLeft" ? -1 : 0;
@@ -138,8 +140,13 @@
         var span = r.height - window.innerHeight;
         if (span <= 0 || r.top > headH + 1 || r.bottom < window.innerHeight - 1) continue; // not pinned on screen
         var next = Math.max(st.at(), 0) + dir;
-        if (next < 0 || next >= st.n) return;
+        if (next < 0 || next >= st.n) {
+          if (Date.now() - lastStep < STEP_MS) ev.preventDefault(); // pause on the last slide before leaving
+          return;
+        }
         ev.preventDefault();
+        if (Date.now() - lastStep < STEP_MS) return;
+        lastStep = Date.now();
         window.scrollTo({ top: r.top + window.scrollY + (next + 0.5) * span / st.n, behavior: "instant" });
         return;
       }
