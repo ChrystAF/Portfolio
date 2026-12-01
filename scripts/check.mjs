@@ -17,13 +17,16 @@ for (const f of facts) ok(html.includes(f), `missing fact: ${f}`);
 
 ok(!/aspiring/i.test(html), 'contains "aspiring"');
 ok(!/href="(experience|labs|skills|contact)\.html/.test(html), "link to a removed page");
-ok((html.match(/<article class="lab">/g) || []).length === 8, "featured labs and toolset must list 4 items each");
-ok((html.match(/<ul class="lab-results">(<li>[\s\S]*?<\/li>){3}<\/ul>/g) || []).length === 4, "each lab needs 3 results");
+ok((html.match(/<article class="lab">/g) || []).length === 13, "experience (5), labs (4) and toolset (4) stacks");
+ok((html.match(/<ul class="lab-results">(<li>[\s\S]*?<\/li>){3}<\/ul>/g) || []).length === 5, "each lab and the help desk role need 3 results");
 
 for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
   ok(/\bsrc=/.test(m[1]) && m[2].trim() === "", "inline or src-less <script>");
   ok(!/src=["']?https?:/.test(m[1]), "external script");
 }
+const exp = html.slice(html.indexOf('id="path"'), html.indexOf('id="labs"'));
+const seq = ["B.S. in Cybersecurity", "IT Help Desk Technician", "CyberForce Competition", "IT&amp;S Intern", "Security Engineer"].map((t) => exp.indexOf(t));
+ok(seq.every((p, i) => p > -1 && (i === 0 || p > seq[i - 1])), "experience order: education, help desk, CyberForce, Pitt Ohio, goal");
 ok(html.includes("script-src 'self'"), "CSP lost script-src 'self'");
 ok(html.includes('href="styles.css'), "not linked to styles.css");
 ok(html.includes('id="totop"'), "missing back-to-top");

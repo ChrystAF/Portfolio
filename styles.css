@@ -141,30 +141,6 @@
   h2{font-family:"Archivo Black","IBM Plex Sans",sans-serif;font-size:clamp(28px,4.6vw,48px);line-height:1.08;margin:0;font-weight:400;letter-spacing:-.015em;text-wrap:balance}
   .sechead p{color:var(--muted);margin:14px 0 0;font-size:16.5px;max-width:62ch}
 
-  /* ---- timeline ---- */
-  .timeline{display:flex;flex-direction:column;--dot-x:185px}
-  .tl{display:grid;grid-template-columns:170px 1fr;gap:46px;padding:20px 0;position:relative}
-  .tl::before{
-    content:"";position:absolute;left:var(--dot-x);top:28px;width:12px;height:12px;border-radius:50%;z-index:1;
-    background:var(--bg);border:2px solid var(--accent-2);
-  }
-  .tl::after{content:"";position:absolute;left:calc(var(--dot-x) + 5px);top:44px;bottom:-28px;width:2px;border-radius:2px;background:var(--line)}
-  .tl:last-child::after{display:none}
-  .tl:has(+ .future)::after{background:repeating-linear-gradient(to bottom,var(--accent-2) 0 5px,transparent 5px 11px);opacity:.7}
-  .tl:has(.now)::before{border-color:var(--green);background:var(--green)}
-  .tl.future::before{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-2) 20%,transparent)}
-  @media (max-width:640px){
-    .timeline{--dot-x:0px}
-    .tl{grid-template-columns:1fr;gap:6px;padding-left:28px}
-  }
-  .tl .when{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);padding-top:6px}
-  .tl .when .now{color:var(--green)}
-  .tl h3{margin:0 0 2px;font-size:clamp(19px,2.4vw,23px);font-weight:600;letter-spacing:-.01em}
-  .tl .org{color:var(--muted);font-size:14px;margin:0 0 12px;font-family:"IBM Plex Mono",monospace}
-  .tl ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:6px}
-  .tl ul li::marker{color:var(--faint)}
-  .tl b{color:var(--fg);font-weight:600}
-  .tl.future .when{color:var(--accent-2)}
 
   /* ---- labs ---- */
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
@@ -385,3 +361,8 @@
   .alt-contact{margin:0 0 12px!important;font-size:14px!important;color:var(--faint)!important}
   @media (max-width:600px){ .cta-btn{display:flex;width:fit-content;margin:22px 0 0;vertical-align:baseline} }
   @media print{ .reveal-inner{transform:none!important} .reveal-dark{display:none} }
+
+  /* ---- experience bullets inside a stack item ---- */
+  .exp-points{margin:0 0 26px;padding-left:18px;color:var(--muted);font-size:15.5px;display:flex;flex-direction:column;gap:8px;max-width:56ch}
+  .exp-points li::marker{color:var(--faint)}
+  .exp-points b{color:var(--fg);font-weight:600}

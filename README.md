@@ -15,7 +15,7 @@ I'm a cybersecurity student at Slippery Rock University (NSA CAE program) with h
 
 ## Highlights
 
-- **One continuous scroll:** home, experience, labs & certs, skills and contact. The **Featured labs** and **Toolset** sections pin while you scroll and show one item at a time (labs with three headline results, tool groups with their logos). The **contact** block slides out from behind the section above as you reach it, with a dark veil lifting, and reverses when you scroll back up (a plain list on phones and with reduced motion).
+- **One continuous scroll:** home, experience, labs & certs, skills and contact. The **Experience**, **Featured labs** and **Toolset** sections pin while you scroll and show one item at a time (labs with three headline results, tool groups with their logos). The **contact** block slides out from behind the section above as you reach it, with a dark veil lifting, and reverses when you scroll back up (a plain list on phones and with reduced motion).
 - **Tool logos:** Splunk, Wireshark, pfSense, Kali and the rest show their logos (from [Simple Icons](https://simpleicons.org), CC0) so a quick scan picks them up.
 - **Certificates on the page:** the eJPT and Security+ certificates open full size in a lightbox.
 - **MITRE ATT&CK coverage map:** the techniques I've executed or detected, each tied to the lab or job where it happened.
