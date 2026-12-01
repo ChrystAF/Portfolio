@@ -120,14 +120,16 @@
     Array.prototype.forEach.call(document.querySelectorAll("main > section, #home"), function (s) { spy.observe(s); });
   }
 
-  // Pinned stacks (Featured labs, Toolset): the list pins while you scroll past it and one item
-  // is shown at a time, one screen of scroll each. The CSS only pins when .stack-on is set.
+  // Pinned stacks (Experience, Featured labs, Toolset): the list pins while you scroll past it and
+  // one item is shown at a time, one screen of scroll each. The CSS only pins when .stack-on is set.
   var pinOK = window.matchMedia && window.matchMedia("(min-width: 900px) and (min-height: 600px)");
+  var stacks = [];
   if (!reduce && pinOK) {
     Array.prototype.forEach.call(document.querySelectorAll(".lab-stack"), function (stack) {
       var items = stack.querySelectorAll(".lab");
       var counter = stack.querySelector(".lab-count b");
       var active = -1;
+      stacks.push({ el: stack, n: items.length, at: function () { return active; } });
       var pick = function () {
         if (!stack.classList.contains("stack-on")) return;
         var r = stack.getBoundingClientRect();
@@ -149,6 +151,29 @@
       window.addEventListener("scroll", pick, { passive: true });
       if (pinOK.addEventListener) pinOK.addEventListener("change", setMode);
       setMode();
+    });
+
+    // Arrow keys step through a pinned stack instantly: down/right = next, up/left = previous.
+    // Past the first or last item the key falls through to normal scrolling, so you can leave the section.
+    document.addEventListener("keydown", function (ev) {
+      var dir = ev.key === "ArrowDown" || ev.key === "ArrowRight" ? 1 : ev.key === "ArrowUp" || ev.key === "ArrowLeft" ? -1 : 0;
+      if (!dir || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.defaultPrevented) return;
+      var t = ev.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (document.querySelector("dialog[open]")) return;
+      var headH = header ? header.offsetHeight : 0;
+      for (var s = 0; s < stacks.length; s++) {
+        var st = stacks[s];
+        if (!st.el.classList.contains("stack-on")) continue;
+        var r = st.el.getBoundingClientRect();
+        var span = r.height - window.innerHeight;
+        if (span <= 0 || r.top > headH + 1 || r.bottom < window.innerHeight - 1) continue; // not pinned on screen
+        var next = Math.max(st.at(), 0) + dir;
+        if (next < 0 || next >= st.n) return;
+        ev.preventDefault();
+        window.scrollTo({ top: r.top + window.scrollY + (next + 0.5) * span / st.n, behavior: "instant" });
+        return;
+      }
     });
   }
 
