@@ -18,7 +18,7 @@
   function current() {
     var attr = root.getAttribute("data-theme");
     if (attr) return attr;
-    return "dark";
+    return "light";
   }
 
   // Brief pulse that confirms an action landed

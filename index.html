@@ -6,9 +6,9 @@
 <title>Chryst Afangbedji, SOC &amp; Cybersecurity Analyst</title>
 <meta name="description" content="Chryst Afangbedji, SOC and cybersecurity analyst: Security+ and eJPT, alert-triage internship at Pitt Ohio, Splunk and Sentinel home labs.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b0d10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d10'/%3E%3Cpath d='M8 10l6 6-6 6' fill='none' stroke='%2356d68f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 23h8' stroke='%2379a8ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f5f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c2430'/%3E%3Cpath d='M8 10l6 6-6 6' fill='none' stroke='%236cc2aa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 23h8' stroke='%2394b4dc' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chryst Afangbedji, SOC Analyst">
 <meta property="og:description" content="SOC and cybersecurity analyst with Security+, eJPT, an alert-triage internship and Splunk and Sentinel home-lab detections.">
@@ -20,18 +20,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
-  /* Dark by default (cool near-black, terminal-green signal, blue second accent); light is opt-in. */
+  /* Light by default: warm paper, ink text, deep teal accent, muted blue second accent.
+     Dark is opt-in from the theme button: soft charcoal with a gentle teal. */
   :root{
-    --bg:#0b0d10; --surface:#12151a; --surface-2:#0f1216; --line:#232831;
-    --fg:#e6e9ee; --muted:#9ba3af; --faint:#69717d;
-    --accent:#56d68f; --accent-2:#79a8ff; --green:#56d68f; --red:#ff6f7d; --warn:#d9bf8c; --on-accent:#06130c;
+    --bg:#f7f5f0; --surface:#ffffff; --surface-2:#f1eee7; --line:#e3ded4;
+    --fg:#1c2430; --muted:#566070; --faint:#68707a;
+    --accent:#1f6f5c; --accent-2:#2f5d8a; --green:#2e7d4f; --red:#b4483c; --warn:#946200; --on-accent:#ffffff;
     --head:64px;
-    color-scheme:dark;
+    color-scheme:light;
   }
-  :root[data-theme="light"]{
-    --bg:#f5f6fa; --surface:#ffffff; --surface-2:#eef1f7; --line:#d9deea;
-    --fg:#0f1a3a; --muted:#4b5878; --faint:#8590ab;
-    --accent:#11744a; --accent-2:#1c3a8a; --green:#11744a; --red:#c4374a; --warn:#9a6a0c; --on-accent:#ffffff; color-scheme:light;
+  :root[data-theme="dark"]{
+    --bg:#14171c; --surface:#1b1f26; --surface-2:#171a20; --line:#2b3039;
+    --fg:#e8e6e1; --muted:#a6abb3; --faint:#7d848e;
+    --accent:#6cc2aa; --accent-2:#94b4dc; --green:#74c497; --red:#e3806f; --warn:#d9bf8c; --on-accent:#0e1a16; color-scheme:dark;
   }
 
   *{box-sizing:border-box}
@@ -262,7 +263,7 @@
   .logo{width:15px;height:15px;flex:none;color:var(--fg)}
   .logo.b-wireshark{color:#1679A7} .logo.b-kalilinux{color:#557C94} .logo.b-ubuntu{color:#E95420}
   .logo.b-python{color:#3776AB} .logo.b-gnubash{color:#4EAA25} .logo.b-metasploit{color:#2596CD}
-  .logo.b-hackthebox{color:#9FEF00} :root[data-theme="light"] .logo.b-hackthebox{color:#4c7a00}
+  .logo.b-hackthebox{color:#4c7a00} :root[data-theme="dark"] .logo.b-hackthebox{color:#9FEF00}
 
   /* ---- hero extras: clickable cert names, what I'm working on ---- */
   .glance a.cert-link{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
@@ -387,7 +388,7 @@
         <p class="lede">
           I'm a senior cybersecurity student at Slippery Rock University, looking for <b>Cybersecurity Analyst and SOC Analyst</b> roles.
           At <b>Pitt Ohio</b> I triaged daily security alerts in <b>Mimecast</b> and managed access across Azure, Entra ID and Active Directory.
-          At home I run <b>Splunk</b> and <b>Sentinel</b> labs and work <b>Hack The Box</b> machines. Next step: security engineering.
+          At home I run <b>Splunk</b> and <b>Sentinel</b> labs and work <b>Hack The Box</b> machines.
         </p>
         <div class="hero-cta">
           <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener noreferrer">
@@ -682,6 +683,6 @@
   <img id="lb-img" alt="">
 </dialog>
 
-<script src="app.js?v=13" defer></script>
+<script src="app.js?v=14" defer></script>
 </body>
 </html>
