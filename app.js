@@ -152,6 +152,30 @@
     });
   }
 
+  // Contact: as it scrolls into view it slides out from behind the section above while a dark
+  // veil lifts; scrolling back up reverses it. Progress runs from "top edge enters" to "fully in
+  // view" (or the end of the page, whichever comes first).
+  var reveal = document.querySelector(".reveal-wrap");
+  if (reveal && !reduce) {
+    var rInner = reveal.querySelector(".reveal-inner");
+    var rDark = reveal.querySelector(".reveal-dark");
+    var queued = false;
+    var paint = function () {
+      queued = false;
+      var vh = window.innerHeight, y = window.scrollY;
+      var top = reveal.getBoundingClientRect().top + y;
+      var start = top - vh;
+      var end = Math.min(start + Math.min(reveal.offsetHeight, vh), document.documentElement.scrollHeight - vh);
+      var p = end > start ? Math.min(Math.max((y - start) / (end - start), 0), 1) : 1;
+      rInner.style.transform = p < 1 ? "translateY(" + ((1 - p) * -30).toFixed(2) + "%)" : "";
+      rDark.style.opacity = ((1 - p) * 0.45).toFixed(3);
+    };
+    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    paint();
+  }
+
   // ATT&CK map: show the story behind a technique
   var info = document.getElementById("techinfo");
   var techs = document.querySelectorAll(".tech");
