@@ -17,7 +17,7 @@ for (const f of facts) ok(html.includes(f), `missing fact: ${f}`);
 
 ok(!/aspiring/i.test(html), 'contains "aspiring"');
 ok(!/href="(experience|labs|skills|contact)\.html/.test(html), "link to a removed page");
-ok((html.match(/<article class="lab">/g) || []).length === 4, "featured labs must list 4 labs");
+ok((html.match(/<article class="lab">/g) || []).length === 8, "featured labs and toolset must list 4 items each");
 ok((html.match(/<ul class="lab-results">(<li>[\s\S]*?<\/li>){3}<\/ul>/g) || []).length === 4, "each lab needs 3 results");
 
 for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {

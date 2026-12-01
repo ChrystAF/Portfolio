@@ -120,35 +120,36 @@
     Array.prototype.forEach.call(document.querySelectorAll("main > section, #home"), function (s) { spy.observe(s); });
   }
 
-  // Featured labs: the list pins while you scroll past it and one lab is shown at a time.
-  // Each lab gets one screen of scroll; the CSS only pins when .stack-on is set.
-  var stack = document.querySelector(".lab-stack");
+  // Pinned stacks (Featured labs, Toolset): the list pins while you scroll past it and one item
+  // is shown at a time, one screen of scroll each. The CSS only pins when .stack-on is set.
   var pinOK = window.matchMedia && window.matchMedia("(min-width: 900px) and (min-height: 600px)");
-  if (stack && !reduce && pinOK) {
-    var labs = stack.querySelectorAll(".lab");
-    var counter = stack.querySelector(".lab-count b");
-    var active = -1;
-    var pick = function () {
-      if (!stack.classList.contains("stack-on")) return;
-      var r = stack.getBoundingClientRect();
-      var span = r.height - window.innerHeight;
-      var p = span > 0 ? Math.min(Math.max(-r.top / span, 0), 0.999) : 0;
-      var i = Math.floor(p * labs.length);
-      if (i === active) return;
-      active = i;
-      Array.prototype.forEach.call(labs, function (l, k) { l.classList.toggle("on", k === i); });
-      if (counter) counter.textContent = ("0" + (i + 1)).slice(-2);
-    };
-    var setMode = function () {
-      var on = pinOK.matches;
-      stack.classList.toggle("stack-on", on);
-      stack.style.height = on ? (labs.length * 100) + "vh" : "";
-      if (!on) Array.prototype.forEach.call(labs, function (l) { l.classList.remove("on"); });
-      active = -1; pick();
-    };
-    window.addEventListener("scroll", pick, { passive: true });
-    if (pinOK.addEventListener) pinOK.addEventListener("change", setMode);
-    setMode();
+  if (!reduce && pinOK) {
+    Array.prototype.forEach.call(document.querySelectorAll(".lab-stack"), function (stack) {
+      var items = stack.querySelectorAll(".lab");
+      var counter = stack.querySelector(".lab-count b");
+      var active = -1;
+      var pick = function () {
+        if (!stack.classList.contains("stack-on")) return;
+        var r = stack.getBoundingClientRect();
+        var span = r.height - window.innerHeight;
+        var p = span > 0 ? Math.min(Math.max(-r.top / span, 0), 0.999) : 0;
+        var i = Math.floor(p * items.length);
+        if (i === active) return;
+        active = i;
+        Array.prototype.forEach.call(items, function (l, k) { l.classList.toggle("on", k === i); });
+        if (counter) counter.textContent = ("0" + (i + 1)).slice(-2);
+      };
+      var setMode = function () {
+        var on = pinOK.matches;
+        stack.classList.toggle("stack-on", on);
+        stack.style.height = on ? (items.length * 100) + "vh" : "";
+        if (!on) Array.prototype.forEach.call(items, function (l) { l.classList.remove("on"); });
+        active = -1; pick();
+      };
+      window.addEventListener("scroll", pick, { passive: true });
+      if (pinOK.addEventListener) pinOK.addEventListener("change", setMode);
+      setMode();
+    });
   }
 
   // ATT&CK map: show the story behind a technique

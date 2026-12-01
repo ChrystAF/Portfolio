@@ -228,13 +228,6 @@
   @media (max-width:760px){ .cert-img.pending{aspect-ratio:3} }
 
   /* ---- toolset ---- */
-  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  @media (max-width:760px){ .skills{grid-template-columns:1fr} }
-  .skillrow{padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-  .skillrow .label{font-size:17px;color:var(--fg);margin-bottom:6px;font-weight:600}
-  .skillrow .desc{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.55}
-  .skillrow .items{display:flex;flex-wrap:wrap;gap:7px}
-  .skillrow .items span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--fg);background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:6px 10px}
   .logo{width:15px;height:15px;flex:none;color:var(--fg)}
   .logo.b-wireshark{color:#1679A7} .logo.b-kalilinux{color:#557C94} .logo.b-ubuntu{color:#E95420}
   .logo.b-python{color:#3776AB} .logo.b-gnubash{color:#4EAA25} .logo.b-metasploit{color:#2596CD}
@@ -377,3 +370,8 @@
   .lab-stack.stack-on .lab-count{display:block;position:absolute;right:0;top:clamp(12px,3vh,28px);margin:0;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint)}
   .lab-stack.stack-on .lab-count b{color:var(--fg);font-weight:600}
   @media print{ .lab-stack{height:auto!important} .lab-stack.stack-on .lab-pin{position:static;height:auto;gap:48px} .lab-stack.stack-on .lab{grid-area:auto;opacity:1;visibility:visible;transform:none} }
+
+  /* ---- toolset chips inside a stack panel ---- */
+  .tool-items{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+  .tool-items span{display:inline-flex;align-items:center;gap:9px;font-size:clamp(15px,1.4vw,17px);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .tool-items .logo{width:18px;height:18px}
