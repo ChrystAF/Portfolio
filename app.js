@@ -117,46 +117,6 @@
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     Array.prototype.forEach.call(document.querySelectorAll("main > section, #home"), function (s) { spy.observe(s); });
-
-    // Fade blocks in as they scroll into view; skipped under reduced motion
-    if (!reduce) {
-      var fader = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add("in"); fader.unobserve(e.target); }
-        });
-      }, { rootMargin: "0px 0px -8% 0px" });
-      Array.prototype.forEach.call(document.querySelectorAll("section .sechead, .tl, .proj, .cert, .skillrow, .matrix, .contact-card"), function (el) {
-        if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: no flash
-        el.classList.add("reveal");
-        fader.observe(el);
-      });
-    }
-  }
-
-  // GitHub strip: swap the built-in repo list for the live public list (forks left out).
-  // On any failure the static links in the HTML stay.
-  var ghList = document.getElementById("ghlist");
-  if (ghList && window.fetch) {
-    fetch("https://api.github.com/users/ChrystAF/repos?sort=pushed&per_page=30")
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (repos) {
-        var list = (Array.isArray(repos) ? repos : []).filter(function (r) {
-          return !r.fork && typeof r.html_url === "string" && r.html_url.indexOf("https://github.com/") === 0;
-        });
-        if (!list.length) return;
-        var frag = document.createDocumentFragment();
-        list.forEach(function (r) {
-          var a = document.createElement("a");
-          a.className = "gh-repo"; a.href = r.html_url; a.target = "_blank"; a.rel = "noopener noreferrer";
-          var b = document.createElement("b"); b.textContent = r.name; a.appendChild(b);
-          if (r.description) { var d = document.createElement("span"); d.textContent = r.description; a.appendChild(d); }
-          if (r.language) { var l = document.createElement("small"); l.textContent = r.language; a.appendChild(l); }
-          frag.appendChild(a);
-        });
-        ghList.textContent = "";
-        ghList.appendChild(frag);
-      })
-      .catch(function () {});
   }
 
   // ATT&CK map: show the story behind a technique
