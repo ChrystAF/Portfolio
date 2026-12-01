@@ -26,6 +26,8 @@ for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
 ok(html.includes("script-src 'self'"), "CSP lost script-src 'self'");
 
 ok(html.includes('id="totop"'), "missing back-to-top");
+ok(html.includes('id="ghlist"') && html.includes("https://github.com/ChrystAF/Portfolio"), "missing GitHub strip");
+ok(/connect-src [^;]*https:\/\/api\.github\.com/.test(html), "CSP must allow the GitHub API for the repo strip");
 ok(html.includes('class="site-header"'), "missing sticky header");
 ok((html.match(/class="logo"/g) || []).length >= 8, "fewer than 8 tool logos");
 

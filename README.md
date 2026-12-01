@@ -17,6 +17,7 @@ I'm a cybersecurity student at Slippery Rock University (NSA CAE program) with h
 
 - **One scroll, recruiter order:** experience first, then labs, certifications, toolset and contact, under a sticky header. Older links like `#certs` and `#about` still jump to the right spot.
 - **Tool logos:** Splunk, Wireshark, pfSense, Kali and the rest show their logos (from [Simple Icons](https://simpleicons.org), CC0) so a quick scan picks them up.
+- **On GitHub strip:** lists my public repos live from the GitHub API (forks left out); if that call fails, the repos written into the page still show.
 - **Certificates on the page:** the eJPT and Security+ certificates open full size in a lightbox.
 - **MITRE ATT&CK coverage map:** the techniques I've executed or detected, each tied to the lab or job where it happened.
 - **Small touches:** back-to-top button and a subtle fade-in as sections scroll into view (off under reduced motion).

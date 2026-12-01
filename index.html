@@ -15,10 +15,10 @@
 <meta property="og:url" content="https://chrystaf.github.io/Portfolio/">
 <meta property="og:image" content="https://chrystaf.github.io/Portfolio/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://api.github.com; form-action 'none'; upgrade-insecure-requests">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
   /* Dark by default (cool near-black, terminal-green signal, blue second accent); light is opt-in. */
   :root{
@@ -103,7 +103,7 @@
   .hero{padding-block:clamp(56px,10vw,120px) clamp(48px,8vw,96px)}
   .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--green);margin:0 0 18px;display:flex;align-items:center;gap:9px}
   .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 22%,transparent)}
-  h1{font-size:clamp(46px,9.5vw,108px);line-height:.98;margin:0 0 20px;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+  h1{font-family:"Archivo Black","IBM Plex Sans",sans-serif;font-size:clamp(40px,8.4vw,96px);line-height:1;margin:0 0 20px;font-weight:400;letter-spacing:-.02em;text-wrap:balance}
   .role{font-size:clamp(20px,3.2vw,30px);line-height:1.25;color:var(--fg);margin:0 0 34px;font-weight:600;letter-spacing:-.01em}
   .role span{color:var(--accent)}
   .hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
@@ -148,7 +148,7 @@
   .sub + .sub{margin-top:clamp(64px,9vw,104px)}
   .sechead{margin-bottom:clamp(28px,4vw,44px);max-width:720px}
   .kicker{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--accent-2);margin:0 0 10px}
-  h2{font-size:clamp(32px,5.2vw,54px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+  h2{font-family:"Archivo Black","IBM Plex Sans",sans-serif;font-size:clamp(28px,4.6vw,48px);line-height:1.08;margin:0;font-weight:400;letter-spacing:-.015em;text-wrap:balance}
   .sechead p{color:var(--muted);margin:14px 0 0;font-size:16.5px;max-width:62ch}
 
   /* ---- timeline ---- */
@@ -189,6 +189,27 @@
   .proj .result b{color:var(--green);font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:11.5px;letter-spacing:.4px}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
   .tag-chip{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:3px 7px}
+
+
+  /* ---- lab card header, repo links, GitHub strip, progress bar ---- */
+  .proj-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .proj-top .num{color:var(--faint);letter-spacing:.06em}
+  .badge{color:var(--green);border:1px solid color-mix(in srgb,var(--green) 45%,var(--line));background:color-mix(in srgb,var(--green) 10%,transparent);border-radius:999px;padding:2px 10px}
+  .repo-link{font-family:"IBM Plex Mono",monospace;font-size:12.5px;align-self:flex-start}
+  .gh-strip{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--head) + 12px)}
+  .gh-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .gh-head h3{margin:0;font-size:17px;font-weight:600}
+  .gh-head a{font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+  .gh-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .gh-repo{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg)}
+  .gh-repo:hover{border-color:var(--accent);text-decoration:none}
+  .gh-repo b{font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:600}
+  .gh-repo b::after{content:" \2197";color:var(--faint)}
+  .gh-repo span{color:var(--muted);font-size:13.5px;line-height:1.45}
+  .gh-repo small{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--accent-2)}
+  .bar{height:6px;margin-top:12px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+  .bar span{display:block;height:100%;width:40%;border-radius:99px;background:var(--accent-2);animation:barmove 2.4s ease-in-out infinite alternate}
+  @keyframes barmove{from{transform:translateX(-20%)}to{transform:translateX(170%)}}
 
   /* ---- ATT&CK coverage map ---- */
   .legend{display:flex;flex-wrap:wrap;gap:14px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin-bottom:18px}
@@ -457,6 +478,7 @@
         <div class="projects">
 
           <article class="proj">
+            <div class="proj-top"><span class="num">01 / 04</span><span class="badge">Completed</span></div>
             <h3>Network Perimeter Defense &amp; SIEM Monitoring</h3>
             <div class="pstack">pfSense, Snort, Splunk</div>
             <p>Stood up an edge firewall (NAT, DHCP, filtering) for a simulated 100-user domain that had no perimeter, ran Snort IDS/IPS with the GPLv2 Community rules, and forwarded firewall and IDS alerts over syslog into Splunk.</p>
@@ -465,6 +487,7 @@
           </article>
 
           <article class="proj">
+            <div class="proj-top"><span class="num">02 / 04</span><span class="badge">Completed</span></div>
             <h3>Cloud Threat Monitoring &amp; Honeypot</h3>
             <div class="pstack">Microsoft Azure, Sentinel, KQL</div>
             <p>Connected Microsoft Sentinel to a Log Analytics workspace collecting logs from an internet-exposed host, then wrote <b>KQL</b> to analyze thousands of failed logons from brute-force attempts.</p>
@@ -473,6 +496,7 @@
           </article>
 
           <article class="proj">
+            <div class="proj-top"><span class="num">03 / 04</span><span class="badge">Completed</span></div>
             <h3>Active Directory Enterprise Environment</h3>
             <div class="pstack">Windows Server 2022, PowerShell</div>
             <p>Built a Windows Server 2022 domain controller (AD DS, DNS, DHCP) with a domain-joined Windows 10 client, then onboarded 100 users into an Employees OU with a <b>PowerShell</b> script.</p>
@@ -481,6 +505,7 @@
           </article>
 
           <article class="proj">
+            <div class="proj-top"><span class="num">04 / 04</span><span class="badge">Completed</span></div>
             <h3>Exploitation of Web &amp; Network Services</h3>
             <div class="pstack">Kali Linux, Nmap, Metasploit</div>
             <p>Exploited misconfigured FTP, SMB, and HTTP services and escalated privileges on Linux and Windows lab targets to learn the attacker's view, which sharpens a defender's detections.</p>
@@ -488,6 +513,15 @@
             <div class="tags"><span class="tag-chip">offensive</span><span class="tag-chip">priv-esc</span><span class="tag-chip">mitre-att&amp;ck</span></div>
           </article>
 
+        </div>
+        <!-- To link a lab to its repo, add inside its card: <a class="repo-link" href="https://github.com/ChrystAF/REPO" target="_blank" rel="noopener noreferrer">View on GitHub</a> -->
+
+        <div class="gh-strip" id="github">
+          <div class="gh-head"><h3>On GitHub</h3><a href="https://github.com/ChrystAF" target="_blank" rel="noopener noreferrer">github.com/ChrystAF</a></div>
+          <div class="gh-list" id="ghlist">
+            <a class="gh-repo" href="https://github.com/ChrystAF/Portfolio" target="_blank" rel="noopener noreferrer"><b>Portfolio</b><span>Website to host resume</span><small>HTML</small></a>
+            <a class="gh-repo" href="https://github.com/ChrystAF/eJPT-notes" target="_blank" rel="noopener noreferrer"><b>eJPT-notes</b></a>
+          </div>
         </div>
       </div>
       <div class="sub" id="certs">
@@ -516,6 +550,7 @@
             <h3>CySA+</h3>
             <div class="code">CompTIA CS0-004</div>
             <div class="status"><span class="st-prog">Studying</span><span>2026</span></div>
+            <div class="bar" role="img" aria-label="CySA+ in progress"><span></span></div>
           </div>
         </div>
       </div>
@@ -631,6 +666,6 @@
   <img id="lb-img" alt="">
 </dialog>
 
-<script src="app.js?v=10" defer></script>
+<script src="app.js?v=11" defer></script>
 </body>
 </html>
