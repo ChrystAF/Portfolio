@@ -125,7 +125,7 @@
           if (e.isIntersecting) { e.target.classList.add("in"); fader.unobserve(e.target); }
         });
       }, { rootMargin: "0px 0px -8% 0px" });
-      Array.prototype.forEach.call(document.querySelectorAll("section .sechead, .tl, .proj, .cert, .skillrow, .matrix, .about, .contact-card"), function (el) {
+      Array.prototype.forEach.call(document.querySelectorAll("section .sechead, .tl, .proj, .cert, .skillrow, .matrix, .contact-card"), function (el) {
         if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: no flash
         el.classList.add("reveal");
         fader.observe(el);
@@ -185,11 +185,13 @@
     var animateBox = function (frames, opts) {
       try { return lb.animate(frames, opts); } catch (e) { return null; }
     };
-    Array.prototype.forEach.call(document.querySelectorAll("a.cert-img"), function (a) {
+    // Cert thumbnails and the hero's cert-name links both open the lightbox
+    Array.prototype.forEach.call(document.querySelectorAll("a.cert-img, a.cert-link"), function (a) {
       a.addEventListener("click", function (ev) {
         ev.preventDefault();
-        var thumb = a.querySelector("img");
-        origin = thumb || a;
+        var own = a.querySelector("img");
+        var thumb = own || document.querySelector('a.cert-img[href="' + a.getAttribute("href") + '"] img');
+        origin = own || a;
         if (thumb) { lbImg.width = thumb.getAttribute("width"); lbImg.height = thumb.getAttribute("height"); }
         lbImg.src = a.getAttribute("href");
         lbImg.alt = thumb ? thumb.alt : "";

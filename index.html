@@ -252,11 +252,9 @@
   .logo{width:15px;height:15px;flex:none;color:var(--muted)}
   .skillrow .items span:hover .logo{color:var(--accent)}
 
-  /* ---- about ---- */
-  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,4vw,48px);align-items:start}
-  @media (max-width:760px){ .about{grid-template-columns:1fr} }
-  .about p{margin:0 0 14px;color:var(--muted);font-size:16.5px}
-  .about p b{color:var(--fg);font-weight:600}
+  /* ---- hero extras: clickable cert names, what I'm working on ---- */
+  .glance a.cert-link{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+  .glance a.cert-link:hover{color:var(--accent)}
   .facts{font-family:"IBM Plex Mono",monospace;font-size:13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .facts .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed var(--line)}
   .facts .row:first-child{border-top:none}
@@ -344,22 +342,33 @@
     <p class="eyebrow">Open to work · available June 28, 2027</p>
     <h1>Chryst Afangbedji</h1>
     <p class="role">SOC &amp; Cybersecurity Analyst. <span>I triage alerts and build detections.</span></p>
-    <div class="hero-grid">
+    <div class="hero-grid" id="whoami">
       <div>
         <p class="lede">
+          I'm a senior cybersecurity student at Slippery Rock University, looking for <b>Cybersecurity Analyst and SOC Analyst</b> roles.
           At <b>Pitt Ohio</b> I triaged daily security alerts in <b>Mimecast</b> and managed access across Azure, Entra ID and Active Directory.
-          At home I run <b>Splunk</b> and <b>Sentinel</b> labs and work Hack The Box machines. Next step: security engineering.
+          At home I run <b>Splunk</b> and <b>Sentinel</b> labs and work <b>Hack The Box</b> machines. Next step: security engineering.
         </p>
         <div class="hero-cta">
           <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>Download résumé</a>
           <a class="btn" href="#contact">Contact me</a>
         </div>
+        <div class="now">
+          <h3>What I'm working on now</h3>
+          <ul>
+            <li>Studying for <b>CompTIA CySA+</b> (CS0-004), the analyst exam and the next step after Security+.</li>
+            <li>Competing in <b>CyberForce 2026</b>, my second year on a U.S. DOE blue team defending live infrastructure.</li>
+            <li>Serving as secretary of SRU's <b>Cyberspace Club</b>, running hands-on security workshops and labs.</li>
+            <li>Working <b>Hack The Box</b> machines to keep the attacker's view sharp.</li>
+          </ul>
+        </div>
       </div>
       <dl class="glance">
-        <div><dt>Certifications</dt><dd>CompTIA Security+, INE eJPT</dd></div>
+        <div><dt>Certifications</dt><dd><a class="cert-link" href="certs/security-plus.jpg" target="_blank" rel="noopener" data-caption="CompTIA Security+ (SY0-701), certified Feb 26, 2026, valid through Feb 26, 2029">CompTIA Security+</a>, <a class="cert-link" href="certs/ejpt.jpg" target="_blank" rel="noopener" data-caption="eJPT Junior Penetration Tester, INE Security, awarded Aug 21, 2025">INE eJPT</a></dd></div>
         <div><dt>Experience</dt><dd>Security alert triage intern, Pitt Ohio</dd></div>
-        <div><dt>Education</dt><dd>B.S. Cybersecurity, Slippery Rock (May 2027)</dd></div>
+        <div><dt>Education</dt><dd>B.S. Cybersecurity, Slippery Rock, NSA CAE program (May 2027)</dd></div>
+        <div><dt>Focus</dt><dd>Blue team, detection</dd></div>
         <div><dt>Based in</dt><dd>Pittsburgh, PA · open to relocating or remote</dd></div>
       </dl>
     </div>
@@ -574,32 +583,6 @@
           </div>
         </div>
       </div>
-
-      <div class="sub" id="whoami">
-        <div class="sechead"><p class="kicker">about</p><h2>About me</h2></div>
-        <div class="about">
-          <div>
-            <p>I'm a senior cybersecurity student at Slippery Rock University, headed for <b>security engineering</b>, and I'm looking for <b>Cybersecurity Analyst and SOC Analyst</b> roles. My SOC experience comes from an enterprise internship at Pitt Ohio, backed by home labs and <b>Hack The Box</b>.</p>
-            <div class="now">
-              <h3>What I'm working on now</h3>
-              <ul>
-                <li>Studying for <b>CompTIA CySA+</b> (CS0-004), the analyst exam and the next step after Security+.</li>
-                <li>Competing in <b>CyberForce 2026</b>, my second year on a U.S. DOE blue team defending live infrastructure.</li>
-                <li>Serving as secretary of SRU's <b>Cyberspace Club</b>, running hands-on security workshops and labs.</li>
-                <li>Working <b>Hack The Box</b> machines to keep the attacker's view sharp.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="facts">
-            <div class="row"><span class="k">status</span><span class="v ok">open to work</span></div>
-            <div class="row"><span class="k">role</span><span class="v">SOC / Cyber Analyst</span></div>
-            <div class="row"><span class="k">school</span><span class="v">SRU (NSA CAE)</span></div>
-            <div class="row"><span class="k">location</span><span class="v">Pittsburgh, PA</span></div>
-            <div class="row"><span class="k">graduates</span><span class="v">May 2027</span></div>
-            <div class="row"><span class="k">focus</span><span class="v">blue team, detection</span></div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -648,6 +631,6 @@
   <img id="lb-img" alt="">
 </dialog>
 
-<script src="app.js?v=9" defer></script>
+<script src="app.js?v=10" defer></script>
 </body>
 </html>
