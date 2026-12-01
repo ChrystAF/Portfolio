@@ -1,6 +1,6 @@
 # Chryst Afangbedji: Personal Résumé Site
 
-A fast, five-page portfolio and résumé site for an aspiring **SOC / Cybersecurity Analyst** working toward **security engineering**. There is no build step and no dependencies: five HTML pages, `styles.css` and `app.js`, which you can drop on any static host.
+A fast, one-page portfolio and résumé site for an aspiring **SOC / Cybersecurity Analyst** working toward **security engineering**. There is no build step and no dependencies: `index.html`, `styles.css` and `app.js`, which you can drop on any static host.
 
 **Live site:** https://chrystaf.github.io/Portfolio/
 
@@ -15,7 +15,7 @@ I'm a cybersecurity student at Slippery Rock University (NSA CAE program) with h
 
 ## Highlights
 
-- **Five pages with page transitions:** home, experience, labs & certs, skills and contact. Moving between them uses the browser's cross-document View Transitions (no library; browsers without support just load the page). Old one-page links like `#certs` redirect to the right page.
+- **One continuous scroll:** home, experience, labs & certs, skills and contact. The **Featured labs** section pins while you scroll and shows one lab at a time, each with three headline results (a plain list on phones and with reduced motion).
 - **Tool logos:** Splunk, Wireshark, pfSense, Kali and the rest show their logos (from [Simple Icons](https://simpleicons.org), CC0) so a quick scan picks them up.
 - **Certificates on the page:** the eJPT and Security+ certificates open full size in a lightbox.
 - **MITRE ATT&CK coverage map:** the techniques I've executed or detected, each tied to the lab or job where it happened.
@@ -30,8 +30,8 @@ I'm a cybersecurity student at Slippery Rock University (NSA CAE program) with h
 
 | | |
 |---|---|
-| Markup | HTML5 (`index.html`, `experience.html`, `labs.html`, `skills.html`, `contact.html`) |
-| Styling | Hand-written CSS in `styles.css` (custom properties, Grid, Flexbox, View Transitions) |
+| Markup | HTML5 (`index.html`) |
+| Styling | Hand-written CSS in `styles.css` (custom properties, Grid, Flexbox) |
 | Behavior | Vanilla JS (`app.js`): theme toggle, sticky header menu, active nav, back-to-top, certificate lightbox |
 | Fonts | IBM Plex Sans + IBM Plex Mono (Google Fonts) |
 | Security | Content Security Policy, `noopener noreferrer`, HTTPS |

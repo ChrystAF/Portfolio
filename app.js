@@ -1,15 +1,8 @@
 /* Chryst Afangbedji resume site
-   Progressive enhancement: theme toggle, header menu, back-to-top, ATT&CK map,
-   certificate lightbox. Every page reads fully with JavaScript disabled. */
+   Progressive enhancement: theme toggle, header menu, active section, back-to-top,
+   pinned lab stack, ATT&CK map, certificate lightbox. The page reads fully with JavaScript disabled. */
 (function () {
   "use strict";
-
-  // Old one-page links (index.html#certs, ...) now live on their own pages
-  var MOVED = { experience: "experience.html", path: "experience.html", labs: "labs.html", projects: "labs.html",
-    certs: "labs.html", attack: "labs.html", about: "skills.html", skills: "skills.html", contact: "contact.html" };
-  var hash = location.hash.slice(1);
-  if (MOVED[hash] && !document.getElementById(hash)) { location.replace(MOVED[hash] + "#" + hash); return; }
-
   var root = document.documentElement;
   var btn = document.getElementById("themebtn");
   var KEY = "caf-theme";
@@ -112,6 +105,51 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // Nav: mark the section in the middle of the screen as current
+  if ("IntersectionObserver" in window && nav) {
+    var navLinks = nav.querySelectorAll("a[href^='#']");
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Array.prototype.forEach.call(navLinks, function (a) {
+          if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll("main > section, #home"), function (s) { spy.observe(s); });
+  }
+
+  // Featured labs: the list pins while you scroll past it and one lab is shown at a time.
+  // Each lab gets one screen of scroll; the CSS only pins when .stack-on is set.
+  var stack = document.querySelector(".lab-stack");
+  var pinOK = window.matchMedia && window.matchMedia("(min-width: 900px) and (min-height: 600px)");
+  if (stack && !reduce && pinOK) {
+    var labs = stack.querySelectorAll(".lab");
+    var counter = stack.querySelector(".lab-count b");
+    var active = -1;
+    var pick = function () {
+      if (!stack.classList.contains("stack-on")) return;
+      var r = stack.getBoundingClientRect();
+      var span = r.height - window.innerHeight;
+      var p = span > 0 ? Math.min(Math.max(-r.top / span, 0), 0.999) : 0;
+      var i = Math.floor(p * labs.length);
+      if (i === active) return;
+      active = i;
+      Array.prototype.forEach.call(labs, function (l, k) { l.classList.toggle("on", k === i); });
+      if (counter) counter.textContent = ("0" + (i + 1)).slice(-2);
+    };
+    var setMode = function () {
+      var on = pinOK.matches;
+      stack.classList.toggle("stack-on", on);
+      stack.style.height = on ? (labs.length * 100) + "vh" : "";
+      if (!on) Array.prototype.forEach.call(labs, function (l) { l.classList.remove("on"); });
+      active = -1; pick();
+    };
+    window.addEventListener("scroll", pick, { passive: true });
+    if (pinOK.addEventListener) pinOK.addEventListener("change", setMode);
+    setMode();
+  }
 
   // ATT&CK map: show the story behind a technique
   var info = document.getElementById("techinfo");
