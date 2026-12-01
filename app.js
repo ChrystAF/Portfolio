@@ -1,8 +1,15 @@
 /* Chryst Afangbedji resume site
-   Progressive enhancement: theme toggle, sticky header menu, back-to-top, fade-in,
-   ATT&CK map, certificate lightbox. The page reads fully with JavaScript disabled. */
+   Progressive enhancement: theme toggle, header menu, back-to-top, ATT&CK map,
+   certificate lightbox. Every page reads fully with JavaScript disabled. */
 (function () {
   "use strict";
+
+  // Old one-page links (index.html#certs, ...) now live on their own pages
+  var MOVED = { experience: "experience.html", path: "experience.html", labs: "labs.html", projects: "labs.html",
+    certs: "labs.html", attack: "labs.html", about: "skills.html", skills: "skills.html", contact: "contact.html" };
+  var hash = location.hash.slice(1);
+  if (MOVED[hash] && !document.getElementById(hash)) { location.replace(MOVED[hash] + "#" + hash); return; }
+
   var root = document.documentElement;
   var btn = document.getElementById("themebtn");
   var KEY = "caf-theme";
@@ -105,19 +112,6 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  if ("IntersectionObserver" in window) {
-    var links = nav ? nav.querySelectorAll("a[href^='#']") : [];
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        Array.prototype.forEach.call(links, function (a) {
-          if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true");
-          else a.removeAttribute("aria-current");
-        });
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    Array.prototype.forEach.call(document.querySelectorAll("main > section, #home"), function (s) { spy.observe(s); });
-  }
 
   // ATT&CK map: show the story behind a technique
   var info = document.getElementById("techinfo");

@@ -1,33 +1,41 @@
-// Structure, facts and security check for index.html. Run: node scripts/check.mjs
-import { readFileSync } from "node:fs";
+// Structure, facts and security check for every page. Run: node scripts/check.mjs
+import { readFileSync, existsSync } from "node:fs";
 
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const PAGES = ["index.html", "experience.html", "labs.html", "skills.html", "contact.html"];
+const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
+const pages = Object.fromEntries(PAGES.map((f) => [f, read(f)]));
+const all = Object.values(pages).join("\n");
 const fails = [];
 const ok = (cond, msg) => { if (!cond) fails.push(msg); };
 
-const ids = ["home", "about", "whoami", "certs", "skills", "experience", "path", "labs", "projects", "attack", "contact"];
-for (const id of ids) ok(html.includes(`id="${id}"`), `missing id #${id}`);
+ok(existsSync(new URL("../styles.css", import.meta.url)), "missing styles.css");
 
-const order = ["home", "experience", "labs", "about", "contact"].map((id) => html.indexOf(`id="${id}"`));
-ok(order.every((p, i) => p > -1 && (i === 0 || p > order[i - 1])), "top-level order must be home, experience, labs, about, contact");
+// Old one-page anchors still exist somewhere (app.js redirects index.html#id to the right page)
+const ids = ["home", "about", "whoami", "certs", "skills", "experience", "path", "labs", "projects", "attack", "contact"];
+for (const id of ids) ok(all.includes(`id="${id}"`), `missing id #${id}`);
 
 const facts = ["30+ tickets a week", "95% satisfaction rate", "100+ campus devices", "May 2026", "June 28, 2027",
   "(412) 320-6422", "afangbedjichryst05@gmail.com", "certs.ine.com/3f45515a", "T1595", "T1078", "CyberForce", "Pitt Ohio"];
-for (const f of facts) ok(html.includes(f), `missing fact: ${f}`);
+for (const f of facts) ok(all.includes(f), `missing fact: ${f}`);
 
-ok(!/aspiring/i.test(html), 'contains "aspiring"');
-ok(!html.includes('id="feed"'), "simulated feed still present");
-ok(!html.includes('class="side"'), "side panel still present");
+ok(!/aspiring/i.test(all), 'contains "aspiring"');
+ok((all.match(/class="logo[ "]/g) || []).length >= 8, "fewer than 8 tool logos");
 
-for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
-  ok(/\bsrc=/.test(m[1]) && m[2].trim() === "", "inline or src-less <script>");
-  ok(!/src=["']?https?:/.test(m[1]), "external script");
+for (const [name, html] of Object.entries(pages)) {
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    ok(/\bsrc=/.test(m[1]) && m[2].trim() === "", `${name}: inline or src-less <script>`);
+    ok(!/src=["']?https?:/.test(m[1]), `${name}: external script`);
+  }
+  ok(html.includes("script-src 'self'"), `${name}: CSP lost script-src 'self'`);
+  ok(html.includes('href="styles.css'), `${name}: not linked to styles.css`);
+  ok(html.includes('id="totop"'), `${name}: missing back-to-top`);
+  ok(html.includes('class="site-header"'), `${name}: missing header`);
+  for (const p of PAGES.slice(1)) ok(html.includes(`href="${p}"`), `${name}: nav missing link to ${p}`);
+  const current = (html.match(/aria-current="page"/g) || []).length;
+  ok(current === (name === "index.html" ? 0 : 1), `${name}: expected ${name === "index.html" ? 0 : 1} current nav link, got ${current}`);
+  // the lightbox opens from cert links and cert images, so those pages need the dialog
+  if (/class="cert-(img|link)"/.test(html)) ok(html.includes('id="lightbox"'), `${name}: cert links but no lightbox`);
 }
-ok(html.includes("script-src 'self'"), "CSP lost script-src 'self'");
-
-ok(html.includes('id="totop"'), "missing back-to-top");
-ok(html.includes('class="site-header"'), "missing sticky header");
-ok((html.match(/class="logo[ "]/g) || []).length >= 8, "fewer than 8 tool logos");
 
 if (fails.length) { console.error("FAIL\n- " + fails.join("\n- ")); process.exit(1); }
 console.log("PASS");

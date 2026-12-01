@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Labs &amp; certifications · Chryst Afangbedji</title>
+<meta name="description" content="Home labs in Splunk, Sentinel, Active Directory and Kali; Security+ and eJPT; MITRE ATT&amp;CK coverage.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f5f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c2430'/%3E%3Cpath d='M8 10l6 6-6 6' fill='none' stroke='%236cc2aa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 23h8' stroke='%2394b4dc' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chryst Afangbedji, SOC Analyst">
+<meta property="og:description" content="Home labs in Splunk, Sentinel, Active Directory and Kali; Security+ and eJPT; MITRE ATT&amp;CK coverage.">
+<meta property="og:url" content="https://chrystaf.github.io/Portfolio/labs.html">
+<meta property="og:image" content="https://chrystaf.github.io/Portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; form-action 'none'; upgrade-insecure-requests">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html">Chryst Afangbedji</a>
+    <nav class="site-nav" id="sitenav" aria-label="Sections">
+      <a href="experience.html"><span class="roll"><span>Experience</span></span></a>
+      <a href="labs.html" aria-current="page"><span class="roll"><span>Labs &amp; certs</span></span></a>
+      <a href="skills.html"><span class="roll"><span>Skills</span></span></a>
+      <a href="contact.html"><span class="roll"><span>Contact</span></span></a>
+    </nav>
+    <div class="head-tools">
+      <a class="btn primary head-cta" href="resume.pdf?v=2026-12b" target="_blank" rel="noopener noreferrer">Résumé</a>
+      <button class="iconbtn" id="themebtn" type="button" aria-label="Toggle color theme"><span class="ico" aria-hidden="true"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="i-sun off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button>
+      <button class="iconbtn menubtn" id="menubtn" type="button" aria-controls="sitenav" aria-expanded="false" aria-label="Menu"><span class="ico" aria-hidden="true"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- LABS: projects, certifications, ATT&CK -->
+  <section id="labs">
+    <div class="wrap">
+      <div class="sub" id="projects">
+        <div class="sechead"><p class="kicker">home labs</p><h2>What I've built</h2></div>
+        <div class="projects">
+
+          <article class="proj">
+            <div class="proj-top"><span class="num">01 / 04</span><span class="badge">Completed</span></div>
+            <h3>Network Perimeter Defense &amp; SIEM Monitoring</h3>
+            <div class="pstack">pfSense, Snort, Splunk</div>
+            <p>Stood up an edge firewall (NAT, DHCP, filtering) for a simulated 100-user domain that had no perimeter, ran Snort IDS/IPS with the GPLv2 Community rules, and forwarded firewall and IDS alerts over syslog into Splunk.</p>
+            <div class="result"><b>RESULT:</b> One SIEM where every firewall and IDS event lands for triage.</div>
+            <div class="tags"><span class="tag-chip">ids/ips</span><span class="tag-chip">syslog</span><span class="tag-chip">detection</span></div>
+          </article>
+
+          <article class="proj">
+            <div class="proj-top"><span class="num">02 / 04</span><span class="badge">Completed</span></div>
+            <h3>Cloud Threat Monitoring &amp; Honeypot</h3>
+            <div class="pstack">Microsoft Azure, Sentinel, KQL</div>
+            <p>Connected Microsoft Sentinel to a Log Analytics workspace collecting logs from an internet-exposed host, then wrote <b>KQL</b> to analyze thousands of failed logons from brute-force attempts.</p>
+            <div class="result"><b>RESULT:</b> Events geo-enriched with a watchlist, plus a workbook map of attacker origins for faster triage.</div>
+            <div class="tags"><span class="tag-chip">kql</span><span class="tag-chip">sentinel</span><span class="tag-chip">threat-intel</span></div>
+          </article>
+
+          <article class="proj">
+            <div class="proj-top"><span class="num">03 / 04</span><span class="badge">Completed</span></div>
+            <h3>Active Directory Enterprise Environment</h3>
+            <div class="pstack">Windows Server 2022, PowerShell</div>
+            <p>Built a Windows Server 2022 domain controller (AD DS, DNS, DHCP) with a domain-joined Windows 10 client, then onboarded 100 users into an Employees OU with a <b>PowerShell</b> script.</p>
+            <div class="result"><b>RESULT:</b> Scripted onboarding instead of manual setup, with admin rights isolated in a dedicated privileged account.</div>
+            <div class="tags"><span class="tag-chip">active-directory</span><span class="tag-chip">powershell</span><span class="tag-chip">hardening</span></div>
+          </article>
+
+          <article class="proj">
+            <div class="proj-top"><span class="num">04 / 04</span><span class="badge">Completed</span></div>
+            <h3>Exploitation of Web &amp; Network Services</h3>
+            <div class="pstack">Kali Linux, Nmap, Metasploit</div>
+            <p>Exploited misconfigured FTP, SMB, and HTTP services and escalated privileges on Linux and Windows lab targets to learn the attacker's view, which sharpens a defender's detections.</p>
+            <div class="result"><b>RESULT:</b> A hands-on grasp of the TTPs a SOC is built to catch.</div>
+            <div class="tags"><span class="tag-chip">offensive</span><span class="tag-chip">priv-esc</span><span class="tag-chip">mitre-att&amp;ck</span></div>
+          </article>
+
+        </div>
+      </div>
+      <div class="sub" id="certs">
+        <div class="sechead"><p class="kicker">certifications</p><h2>Certified</h2></div>
+        <div class="certs">
+          <div class="cert">
+            <a class="cert-img" href="certs/security-plus.jpg" target="_blank" rel="noopener" data-caption="CompTIA Security+ (SY0-701), certified Feb 26, 2026, valid through Feb 26, 2029">
+              <img src="certs/security-plus.jpg" alt="CompTIA Security+ certificate issued to Chryst Afangbedji" width="1600" height="1236" loading="lazy">
+            </a>
+            <h3>Security+</h3>
+            <div class="code">CompTIA SY0-701</div>
+            <div class="status"><span class="st-done">Earned</span><span>Feb 2026</span></div>
+            <a class="cred" href="certs/comptia-security-plus.pdf" target="_blank" rel="noopener noreferrer">Full certificate (PDF)</a>
+          </div>
+          <div class="cert">
+            <a class="cert-img" href="certs/ejpt.jpg" target="_blank" rel="noopener" data-caption="eJPT Junior Penetration Tester, INE Security, awarded Aug 21, 2025">
+              <img src="certs/ejpt.jpg" alt="eJPT Junior Penetration Tester certificate issued to Chryst Afangbedji by INE Security" width="1293" height="1008" loading="lazy">
+            </a>
+            <h3>Junior Penetration Tester</h3>
+            <div class="code">INE eJPT</div>
+            <div class="status"><span class="st-done">Earned</span><span>Aug 2025</span></div>
+            <a class="cred" href="https://certs.ine.com/3f45515a-e18f-4af4-99fc-c88005f0852e" target="_blank" rel="noopener noreferrer">Verify credential</a>
+          </div>
+          <div class="cert">
+            <div class="cert-img pending" aria-hidden="true">Certificate added once passed</div>
+            <h3>CySA+</h3>
+            <div class="code">CompTIA CS0-004</div>
+            <div class="status"><span class="st-prog">In progress</span></div>
+            <div class="bar" role="img" aria-label="CySA+ in progress"><span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub" id="attack">
+        <div class="sechead"><p class="kicker">mitre att&amp;ck</p><h2>Techniques I've worked</h2><p>Run as the attacker in offensive labs, or caught and handled as the defender at work and in my SIEM labs. Select a technique to see where it came from.</p></div>
+        <div class="legend"><span class="lg-red">executed (offense)</span><span class="lg-blue">detected / defended</span><span class="lg-both">both sides</span></div>
+        <div class="matrix">
+          <div class="tactic">
+            <div class="tname">Reconnaissance<span>TA0043</span></div>
+            <button type="button" class="tech both" data-id="T1595" data-note="Ran Nmap scans against lab targets, then built the other side: Snort on pfSense flags the same scans and forwards the alerts to Splunk."><code>T1595</code>Active Scanning</button>
+          </div>
+          <div class="tactic">
+            <div class="tname">Initial Access<span>TA0001</span></div>
+            <button type="button" class="tech red" data-id="T1190" data-note="Exploited misconfigured FTP, SMB, and HTTP services with Metasploit on Kali Linux in an isolated lab."><code>T1190</code>Exploit Public-Facing App</button>
+            <button type="button" class="tech blue" data-id="T1566" data-note="Pitt Ohio internship: phishing analysis and email threat triage in the Mimecast admin console, cutting the phishing that reached users."><code>T1566</code>Phishing</button>
+          </div>
+          <div class="tactic">
+            <div class="tname">Privilege Escalation<span>TA0004</span></div>
+            <button type="button" class="tech red" data-id="T1068" data-note="Escalated privileges on Linux and Windows lab targets after initial exploitation."><code>T1068</code>Exploitation for Priv-Esc</button>
+          </div>
+          <div class="tactic">
+            <div class="tname">Credential Access<span>TA0006</span></div>
+            <button type="button" class="tech blue" data-id="T1110" data-note="Azure honeypot: analyzed thousands of failed logons (Event ID 4625) with Microsoft Sentinel and KQL, then extracted attacker IPs as IOCs and geo-mapped them in a workbook."><code>T1110</code>Brute Force</button>
+          </div>
+          <div class="tactic">
+            <div class="tname">Discovery<span>TA0007</span></div>
+            <button type="button" class="tech both" data-id="T1046" data-note="Enumerated open services with Nmap during offensive labs; the perimeter lab's IDS rules alert on that same service sweep."><code>T1046</code>Network Service Discovery</button>
+          </div>
+          <div class="tactic">
+            <div class="tname">Defense Evasion<span>TA0005</span></div>
+            <button type="button" class="tech blue" data-id="T1078" data-note="Active Directory lab: isolated admin rights in a dedicated privileged account. At Pitt Ohio: provisioned and managed access across Entra ID and AD."><code>T1078</code>Valid Accounts</button>
+          </div>
+        </div>
+        <div class="techinfo" id="techinfo" aria-live="polite"><span class="tid">T1595</span><b>Active Scanning</b><p>Ran Nmap scans against lab targets, then built the other side: Snort on pfSense flags the same scans and forwards the alerts to Splunk.</p></div>
+      </div>
+    </div>
+  </section>
+  <nav class="wrap next-page" aria-label="Next page"><a class="btn" href="skills.html">Next: Skills</a></nav>
+</main>
+
+<footer class="site-foot"><div class="wrap">© Chryst Afangbedji · Pittsburgh, PA</div></footer>
+
+<a class="totop" id="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
+  <div class="lb-head"><p id="lb-cap"></p><button type="button" class="lb-close" id="lb-close" aria-label="Close">&times;</button></div>
+  <img id="lb-img" alt="">
+</dialog>
+
+<script src="app.js?v=15" defer></script>
+</body>
+</html>
