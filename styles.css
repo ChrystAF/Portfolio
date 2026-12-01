@@ -327,9 +327,6 @@
 
   /* ---- ATT&CK: accordion rows (exclusive <details>), each opening to a track of clips ---- */
   :root{interpolate-size:allow-keywords}
-  .atk-ruler{display:flex;justify-content:space-between;margin:0 0 clamp(28px,4vw,44px);padding-top:10px;
-    font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--faint);
-    background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 24px) top/100% 6px no-repeat}
   .atk-list{border-bottom:1px solid var(--line)}
   .atk{border-top:1px solid var(--line)}
   .atk summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3ch minmax(0,1fr) auto auto 28px;align-items:center;gap:clamp(12px,2vw,26px);padding:clamp(16px,2.4vw,26px) 0}
