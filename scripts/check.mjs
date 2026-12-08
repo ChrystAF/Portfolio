@@ -32,7 +32,6 @@ ok(html.includes('href="styles.css'), "not linked to styles.css");
 ok(html.includes('id="totop"'), "missing back-to-top");
 ok(html.includes('class="site-header"'), "missing header");
 ok(html.includes('id="lightbox"'), "missing certificate lightbox");
-ok((html.match(/class="logo[ "]/g) || []).length >= 8, "fewer than 8 tool logos");
 
 if (fails.length) { console.error("FAIL\n- " + fails.join("\n- ")); process.exit(1); }
 console.log("PASS");

@@ -163,12 +163,6 @@
   .cert-img.pending{display:flex;align-items:center;justify-content:center;color:var(--faint);font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--surface-2)}
   @media (max-width:760px){ .cert-img.pending{aspect-ratio:3} }
 
-  /* ---- toolset ---- */
-  .logo{width:15px;height:15px;flex:none;color:var(--fg)}
-  .logo.b-wireshark{color:#1679A7} .logo.b-kalilinux{color:#557C94} .logo.b-ubuntu{color:#E95420}
-  .logo.b-python{color:#3776AB} .logo.b-gnubash{color:#4EAA25} .logo.b-metasploit{color:#2596CD}
-  .logo.b-hackthebox{color:#4c7a00}
-
   /* ---- hero extras: clickable cert names, what I'm working on ---- */
   .glance a.cert-link{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
   .glance a.cert-link:hover{color:var(--accent)}
@@ -295,7 +289,6 @@
   /* ---- toolset chips inside a stack panel ---- */
   .tool-items{position:relative;display:flex;flex-wrap:wrap;gap:10px}
   .tool-items span{display:inline-flex;align-items:center;gap:9px;font-size:clamp(15px,1.4vw,17px);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-  .tool-items .logo{width:18px;height:18px}
 
   /* ---- contact: closing block that slides out from behind the section above (scrubbed by app.js) ---- */
   .reveal-wrap{position:relative;overflow:hidden}
